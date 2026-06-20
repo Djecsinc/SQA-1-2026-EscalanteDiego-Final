@@ -45,39 +45,35 @@ class TestCarrito:
         # Esperar a que redirija al index (rol 2 = cliente redirige a index.php)
         self.wait.until(EC.url_contains("index.php"))
         time.sleep(1)
-      
+
     # ══════════════════════════════════════════════════════════════════════
-    # TEST 5: Decrementar la cantidad de un producto en el carrito
+    # TEST 6: Verificar mensaje de carrito vacío
     # ══════════════════════════════════════════════════════════════════════
-    def test_decrementar_cantidad_producto(self):
+    def test_carrito_vacio_muestra_mensaje(self):
         # Step 1: Iniciar sesión
         self._login()
 
-        # Step 2: Agregar un producto dos veces para tener cantidad >= 2
-        self.driver.get(f"{BASE_URL}/catalogo.php")
-        time.sleep(2)
-        self.wait.until(EC.element_to_be_clickable((By.XPATH, "//div[@id='productos']//button[contains(@class,'btn')]"))).click()
-        time.sleep(2)
-        self.wait.until(EC.element_to_be_clickable((By.XPATH, "//div[@id='productos']//button[contains(@class,'btn')]"))).click()
-        time.sleep(2)
-
-        # Step 3: Ir al carrito
+        # Step 2: Limpiar el carrito decrementando hasta vaciar
+        # Ir al carrito directamente (si no hay productos, mostrará el mensaje)
         self.driver.get(f"{BASE_URL}/Views/client/carritoCliente.html")
         time.sleep(3)
 
-        # Capturar la cantidad antes de decrementar
-        cantidad_antes = self.wait.until(EC.visibility_of_element_located((By.XPATH, "//span[contains(@class,'cantidad-value')]")))
-        cantidad_antes = int(cantidad_antes.text)
+        # Decrementar todos los productos hasta que el carrito quede vacío
+        while True:
+            try:
+                btn_decrement = self.driver.find_element(By.XPATH, "//button[contains(@class,'decrement')]")
+                btn_decrement.click()
+                time.sleep(1)
+            except Exception:
+                break
 
-        # Step 4: Click en el botón de decrementar (-)
-        self.wait.until(EC.element_to_be_clickable((By.XPATH, "//button[contains(@class,'decrement')]"))).click()
         time.sleep(2)
 
-        # Step 5: Verificar que la cantidad disminuyó en 1
-        cantidad_nueva = self.wait.until(EC.visibility_of_element_located((By.XPATH, "//span[contains(@class,'cantidad-value')]")))
-        actual = int(cantidad_nueva.text)
+        # Step 3: Verificar que aparece el mensaje de carrito vacío
+        actual = self.wait.until(EC.visibility_of_element_located((By.XPATH, "//div[@id='emptyCartMessage']")))
+        actual = actual.text
 
-        esperado = cantidad_antes - 1
+        esperado = "Tu carrito está vacío"
 
         print(f"++++ ACTUAL CAPTURADO: {actual}")
         assert actual == esperado, f"Error: se esperaba '{esperado}' pero se obtuvo '{actual}'"
