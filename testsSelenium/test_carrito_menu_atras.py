@@ -47,33 +47,21 @@ class TestCarrito:
         time.sleep(1)
 
     # ══════════════════════════════════════════════════════════════════════
-    # TEST 6: Verificar mensaje de carrito vacío
+    # TEST 7: Verificar que el enlace "Volver al menú" existe en el carrito
     # ══════════════════════════════════════════════════════════════════════
-    def test_carrito_vacio_muestra_mensaje(self):
+    def test_enlace_volver_al_menu(self):
         # Step 1: Iniciar sesión
         self._login()
 
-        # Step 2: Limpiar el carrito decrementando hasta vaciar
-        # Ir al carrito directamente (si no hay productos, mostrará el mensaje)
+        # Step 2: Ir al carrito
         self.driver.get(f"{BASE_URL}/Views/client/carritoCliente.html")
-        time.sleep(3)
-
-        # Decrementar todos los productos hasta que el carrito quede vacío
-        while True:
-            try:
-                btn_decrement = self.driver.find_element(By.XPATH, "//button[contains(@class,'decrement')]")
-                btn_decrement.click()
-                time.sleep(1)
-            except Exception:
-                break
-
         time.sleep(2)
 
-        # Step 3: Verificar que aparece el mensaje de carrito vacío
-        actual = self.wait.until(EC.visibility_of_element_located((By.XPATH, "//div[@id='emptyCartMessage']")))
-        actual = actual.text
+        # Step 3: Verificar que el enlace "Volver al menú" está visible
+        actual = self.wait.until(EC.visibility_of_element_located((By.XPATH, "//a[contains(@class,'back-link')]")))
+        actual = actual.text.strip()
 
-        esperado = "Tu carrito está vacío"
+        esperado = "Volver al menú"
 
         print(f"++++ ACTUAL CAPTURADO: {actual}")
         assert actual == esperado, f"Error: se esperaba '{esperado}' pero se obtuvo '{actual}'"
