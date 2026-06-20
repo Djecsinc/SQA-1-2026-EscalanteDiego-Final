@@ -46,34 +46,28 @@ class TestCarrito:
         self.wait.until(EC.url_contains("index.php"))
         time.sleep(1)
         
+        # ══════════════════════════════════════════════════════════════════════
+    # TEST 3: Verificar que el total del carrito es mayor a Bs 0.00
     # ══════════════════════════════════════════════════════════════════════
-    # TEST 2: Verificar que el carrito muestra el producto agregado
-    # ══════════════════════════════════════════════════════════════════════
-    def test_ver_producto_en_carrito(self):
+    def test_total_carrito_mayor_a_cero(self):
         # Step 1: Iniciar sesión
         self._login()
 
-        # Step 2: Agregar un producto desde el catálogo
+        # Step 2: Agregar un producto
         self.driver.get(f"{BASE_URL}/catalogo.php")
         time.sleep(2)
-
-        # Capturar el nombre del primer producto antes de agregarlo
-        nombre_producto = self.wait.until(EC.visibility_of_element_located((By.XPATH, "//div[@id='productos']//div[contains(@class,'producto')]//h3")))
-        nombre_producto = nombre_producto.text
-
-        # Click en el primer botón "Añadir al carrito"
         self.wait.until(EC.element_to_be_clickable((By.XPATH, "//div[@id='productos']//button[contains(@class,'btn')]"))).click()
         time.sleep(2)
 
-        # Step 3: Ir a la página del carrito
+        # Step 3: Ir al carrito
         self.driver.get(f"{BASE_URL}/Views/client/carritoCliente.html")
-        time.sleep(3)  # Esperar a que cargue el carrito dinámicamente
+        time.sleep(3)
 
-        # Step 4: Verificar que el producto aparece en el carrito
-        actual = self.wait.until(EC.visibility_of_element_located((By.XPATH, "//div[@id='listaProductos']//h4")))
+        # Step 4: Verificar que el total NO sea "Bs 0.00"
+        actual = self.wait.until(EC.visibility_of_element_located((By.XPATH, "//span[@id='total']")))
         actual = actual.text
 
-        esperado = nombre_producto
+        no_esperado = "Bs 0.00"
 
         print(f"++++ ACTUAL CAPTURADO: {actual}")
-        assert actual == esperado, f"Error: se esperaba '{esperado}' pero se obtuvo '{actual}'"
+        assert actual != no_esperado, f"Error: el total no debería ser '{no_esperado}' pero se obtuvo '{actual}'"
