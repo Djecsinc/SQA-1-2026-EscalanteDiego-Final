@@ -150,7 +150,7 @@
             let correo = null;
 
             // Paso 1: Consultar el estado de sesión
-            fetch("/sistema/public/estadoSesion.php")
+            fetch("/Pollos/SQA-1-2026-EscalanteDiego-Final/public/estadoSesion.php")
                 .then(res => res.json())
                 .then(data => {
                     if (!data.logeado) {
@@ -175,7 +175,7 @@
             window.modificarCantidad = function (idProducto, cambio) {
                 if (!correo) return;
 
-                fetch("/sistema/public/api/modificar-cantidad-carrito", {
+                fetch("/Pollos/SQA-1-2026-EscalanteDiego-Final/public/api/modificar-cantidad-carrito", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({ correo, idProducto, cambio })
@@ -197,7 +197,7 @@
 
 
             function cargarCarrito() {
-                fetch("/sistema/public/api/ver-carrito", {
+                fetch("/Pollos/SQA-1-2026-EscalanteDiego-Final/public/api/ver-carrito", {
                     method: "GET", // No necesitas POST si el correo ya está en sesión
                     headers: { "Content-Type": "application/json" }
                 })
@@ -284,7 +284,7 @@
 
                 if (!confirm("¿Confirmas que deseas realizar el pedido en efectivo?")) return;
 
-                fetch("/sistema/public/api/generar-pedido", {
+                fetch("/Pollos/SQA-1-2026-EscalanteDiego-Final/public/api/generar-pedido", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({})

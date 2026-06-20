@@ -192,7 +192,7 @@
 
 
     <script>
-        fetch('/sistema/public/api/cola-parametros')
+        fetch('/Pollos/SQA-1-2026-EscalanteDiego-Final/public/api/cola-parametros')
             .then(res => res.json())
             .then(data => {
                 if (!data.success) {
@@ -239,7 +239,7 @@
             const bienvenida = document.getElementById("bienvenida");
 
             // Consultar el estado de sesión desde la API
-            fetch("/sistema/public/api/estado-sesion")
+            fetch("/Pollos/SQA-1-2026-EscalanteDiego-Final/public/api/estado-sesion")
                 .then(res => res.json())
                 .then(data => {
                     if (!data.logeado) {
@@ -250,7 +250,7 @@
                     const correo = data.correo;
 
                     // Ya que tienes el correo, pedir los datos del usuario
-                    return fetch("/sistema/public/api/obtener-usuario", {
+                    return fetch("/Pollos/SQA-1-2026-EscalanteDiego-Final/public/api/obtener-usuario", {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },
                         body: JSON.stringify({ correo })
@@ -284,7 +284,7 @@
 
 
         function loadSalesChart() {
-            fetch("/sistema/public/api/ventas-ultimos-7-dias")
+            fetch("/Pollos/SQA-1-2026-EscalanteDiego-Final/public/api/ventas-ultimos-7-dias")
                 .then(res => {
                     if (!res.ok) {
                         throw new Error(`HTTP error! status: ${res.status}`);
@@ -348,7 +348,7 @@
 
 
         function loadMonthlySalesChart() {
-            fetch("/sistema/public/api/ventas-ultimos-6-meses")
+            fetch("/Pollos/SQA-1-2026-EscalanteDiego-Final/public/api/ventas-ultimos-6-meses")
                 .then(res => {
                     if (!res.ok) {
                         throw new Error(`HTTP error! status: ${res.status}`);
@@ -415,7 +415,7 @@
         }
 
         function loadDeliveryTable() {
-            fetch("/sistema/public/api/repartidores-recientes")
+            fetch("/Pollos/SQA-1-2026-EscalanteDiego-Final/public/api/repartidores-recientes")
                 .then(res => res.json())
                 .then(data => {
                     const tableBody = document.getElementById('tablaRepartidores');
@@ -454,7 +454,7 @@
 
 
         function loadSalesTable() {
-            fetch("/sistema/public/api/ventas-recientes")
+            fetch("/Pollos/SQA-1-2026-EscalanteDiego-Final/public/api/ventas-recientes")
                 .then(res => res.json())
                 .then(data => {
                     const tableBody = document.getElementById('tablaVentas');

@@ -29,7 +29,7 @@ use App\Controllers\TurnoController;
 use App\Controllers\VehiculoTipoController;
 use App\Controllers\EmpleadoController;
 
-$basePath = '/sistema/public';
+$basePath = '/Pollos/SQA-1-2026-EscalanteDiego-Final/public';
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
 if (strpos($path, $basePath) === 0) {

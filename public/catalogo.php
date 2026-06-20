@@ -33,7 +33,7 @@
     <!-- JS para el catálogo -->
     <script>
         // Mostrar productos con animaciones desde el nuevo controlador
-        fetch("/sistema/public/api/productos")
+        fetch("/Pollos/SQA-1-2026-EscalanteDiego-Final/public/api/productos")
             .then(res => res.json())
             .then(data => {
                 const contenedor = document.getElementById("productos");

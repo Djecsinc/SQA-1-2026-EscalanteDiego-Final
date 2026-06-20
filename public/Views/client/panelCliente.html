@@ -95,7 +95,7 @@
             location.href = "../../logout.php";
         }
 
-        fetch("/sistema/public/estadoSesion.php")
+        fetch("/Pollos/SQA-1-2026-EscalanteDiego-Final/public/estadoSesion.php")
             .then(res => res.json())
             .then(data => {
                 if (!data.logeado) {
@@ -107,10 +107,10 @@
             })
             .catch(() => {
                 alert("Error al verificar sesión.");
-                location.href = "/sistema/public/login.php";
+                location.href = "/Pollos/SQA-1-2026-EscalanteDiego-Final/public/login.php";
             });
 
-        fetch("/sistema/public/api/datos-cliente", {
+        fetch("/Pollos/SQA-1-2026-EscalanteDiego-Final/public/api/datos-cliente", {
             method: "POST"
         })
             .then(res => res.json())

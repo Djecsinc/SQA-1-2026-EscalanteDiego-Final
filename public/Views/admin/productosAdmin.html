@@ -108,7 +108,7 @@
 
 
         function cargarProductos() {
-            fetch('/sistema/public/api/productos-todos')
+            fetch('/Pollos/SQA-1-2026-EscalanteDiego-Final/public/api/productos-todos')
                 .then(res => res.json())
                 .then(data => {
                     if (!data.success) {
@@ -126,7 +126,7 @@
         }
 
         function crearProducto(producto) {
-            return fetch('/sistema/public/api/productos/crear', {
+            return fetch('/Pollos/SQA-1-2026-EscalanteDiego-Final/public/api/productos/crear', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(producto)
@@ -134,7 +134,7 @@
         }
 
         function actualizarProducto(producto) {
-            return fetch('/sistema/public/api/productos/update', {
+            return fetch('/Pollos/SQA-1-2026-EscalanteDiego-Final/public/api/productos/update', {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(producto)
@@ -247,7 +247,7 @@
         function eliminar(id) {
             if (!confirm("¿Seguro que deseas eliminar este producto?")) return;
 
-            fetch('/sistema/public/api/productos/delete', {
+            fetch('/Pollos/SQA-1-2026-EscalanteDiego-Final/public/api/productos/delete', {
                 method: 'DELETE',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ idProducto: id })
@@ -260,7 +260,7 @@
         }
 
         function cargarTipos() {
-            fetch('/sistema/public/api/productos/tipos')
+            fetch('/Pollos/SQA-1-2026-EscalanteDiego-Final/public/api/productos/tipos')
                 .then(res => res.json())
                 .then(data => {
                     if (!data.success) return;
@@ -272,7 +272,7 @@
         }
 
         function cargarEstados() {
-            fetch('/sistema/public/api/productos/estados')
+            fetch('/Pollos/SQA-1-2026-EscalanteDiego-Final/public/api/productos/estados')
                 .then(res => res.json())
                 .then(data => {
                     if (!data.success) return;

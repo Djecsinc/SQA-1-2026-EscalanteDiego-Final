@@ -86,7 +86,7 @@
     // Función para cerrar sesión
     function cerrarSesion() {
       localStorage.removeItem("correoLogeado");
-      location.href = "/sistema/public/logout.php";
+      location.href = "/Pollos/SQA-1-2026-EscalanteDiego-Final/public/logout.php";
     }
 
     let pedidosMostrados = new Set();
@@ -94,7 +94,7 @@
     document.addEventListener("DOMContentLoaded", function () {
       const nombreRepartidor = document.getElementById("nombreRepartidor");
 
-      fetch("/sistema/public/api/estado-sesion")
+      fetch("/Pollos/SQA-1-2026-EscalanteDiego-Final/public/api/estado-sesion")
         .then(res => {
           if (!res.ok) throw new Error("Error en la respuesta del servidor");
           return res.json();
@@ -106,7 +106,7 @@
             return;
           }
 
-          return fetch("/sistema/public/api/repartidores/obtener-por-correo", {
+          return fetch("/Pollos/SQA-1-2026-EscalanteDiego-Final/public/api/repartidores/obtener-por-correo", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ correo: data.correo })
@@ -139,7 +139,7 @@
     });
 
     function cargarPedidosAsignados(idUsuario) {
-      fetch(`/sistema/public/api/repartidores/pedidos?idUsuario=${idUsuario}`)
+      fetch(`/Pollos/SQA-1-2026-EscalanteDiego-Final/public/api/repartidores/pedidos?idUsuario=${idUsuario}`)
         .then(res => {
           if (!res.ok) throw new Error("Error al obtener pedidos");
           return res.json();
@@ -226,7 +226,7 @@
         return;
       }
 
-      fetch("/sistema/public/api/repartidores/pedido-entregado", {
+      fetch("/Pollos/SQA-1-2026-EscalanteDiego-Final/public/api/repartidores/pedido-entregado", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ idAsignacion })
